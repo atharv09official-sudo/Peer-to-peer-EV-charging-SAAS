@@ -47,43 +47,47 @@ export const BookingsPage: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-4">
-          {bookings.map((b) => (
-            <Card key={b._id}>
-              <CardHeader className="pb-2">
-                <div className="flex justify-between items-center">
-                  <CardTitle className="text-lg">{b.station?.name || 'EV Charger'}</CardTitle>
-                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                    b.status === 'confirmed' ? 'bg-emerald-500/10 text-emerald-500' :
-                    b.status === 'active' ? 'bg-blue-500/10 text-blue-500' :
-                    'bg-muted text-muted-foreground'
-                  }`}>
-                    {b.status.toUpperCase()}
-                  </span>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-                  <div className="text-sm space-y-1">
-                    <p className="flex items-center text-muted-foreground">
-                      <Clock className="h-4 w-4 mr-1 text-emerald-500" />
-                      {new Date(b.startTime).toLocaleString()} - {new Date(b.endTime).toLocaleTimeString()}
-                    </p>
-                    <p className="font-medium">Total: ₹{b.pricing.total}</p>
+          {bookings.map((b) => {
+            const bookingId = b._id || b.id || '';
+            const stationName = typeof b.station === 'object' && b.station ? b.station.name : 'EV Charger';
+            return (
+              <Card key={bookingId}>
+                <CardHeader className="pb-2">
+                  <div className="flex justify-between items-center">
+                    <CardTitle className="text-lg">{stationName}</CardTitle>
+                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                      b.status === 'confirmed' ? 'bg-emerald-500/10 text-emerald-500' :
+                      b.status === 'active' ? 'bg-blue-500/10 text-blue-500' :
+                      'bg-muted text-muted-foreground'
+                    }`}>
+                      {b.status.toUpperCase()}
+                    </span>
                   </div>
-                  <div className="flex space-x-2">
-                    <Button
-                      size="sm"
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white"
-                      onClick={() => handleStartCharging(b._id)}
-                    >
-                      <Zap className="h-4 w-4 mr-1" />
-                      Start Charging
-                    </Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                    <div className="text-sm space-y-1">
+                      <p className="flex items-center text-muted-foreground">
+                        <Clock className="h-4 w-4 mr-1 text-emerald-500" />
+                        {new Date(b.startTime).toLocaleString()} - {new Date(b.endTime).toLocaleTimeString()}
+                      </p>
+                      <p className="font-medium">Total: ₹{b.pricing?.total || b.estimatedCost || 150}</p>
+                    </div>
+                    <div className="flex space-x-2">
+                      <Button
+                        size="sm"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                        onClick={() => handleStartCharging(bookingId)}
+                      >
+                        <Zap className="h-4 w-4 mr-1" />
+                        Start Charging
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>

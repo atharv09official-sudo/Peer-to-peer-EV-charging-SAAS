@@ -4,7 +4,7 @@ import { api } from '../../lib/api';
 import { Station } from '../../types';
 import { Button } from '../../components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card';
-import { Zap, MapPin, Calendar, Clock, DollarSign } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { useAuthStore } from '../../app/store';
 
 export const StationDetailPage: React.FC = () => {
@@ -40,7 +40,7 @@ export const StationDetailPage: React.FC = () => {
       const startTime = new Date(now.getTime() + 15 * 60000); // 15 mins from now
       const endTime = new Date(startTime.getTime() + 60 * 60000); // 1 hour duration
 
-      const res = await api.post('/bookings', {
+      await api.post('/bookings', {
         stationId: id,
         startTime: startTime.toISOString(),
         endTime: endTime.toISOString(),
@@ -67,7 +67,7 @@ export const StationDetailPage: React.FC = () => {
               <CardTitle className="text-2xl font-bold">{station.name}</CardTitle>
               <div className="flex items-center text-sm text-muted-foreground mt-1">
                 <MapPin className="h-4 w-4 mr-1 text-emerald-500" />
-                {station.location.address}, {station.location.city}, {station.location.state}
+                {station.location?.address || station.address || 'Address'}, {station.location?.city || 'City'}, {station.location?.state || 'State'}
               </div>
             </div>
             <div className="text-right">
@@ -86,7 +86,7 @@ export const StationDetailPage: React.FC = () => {
             </div>
             <div>
               <span className="text-xs text-muted-foreground">Power Output</span>
-              <p className="font-semibold">{station.powerOutputKW} kW</p>
+              <p className="font-semibold">{station.powerOutputKW || station.powerOutput || 7.4} kW</p>
             </div>
             <div>
               <span className="text-xs text-muted-foreground">Total Sessions</span>
@@ -97,7 +97,7 @@ export const StationDetailPage: React.FC = () => {
           <div className="border-t pt-4">
             <h4 className="font-semibold mb-2">Host Information</h4>
             <p className="text-sm text-muted-foreground">
-              Hosted by: {station.host?.firstName} {station.host?.lastName}
+              Hosted by: {station.host?.name || `${station.host?.firstName || 'Host'} ${station.host?.lastName || ''}`}
             </p>
           </div>
 

@@ -43,42 +43,45 @@ export const StationsListPage: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {stations.map((st) => (
-            <Card key={st._id} className="hover:shadow-md transition">
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <CardTitle className="text-lg font-semibold">{st.name}</CardTitle>
-                  <span className="flex items-center text-xs font-semibold text-amber-500">
-                    <Star className="h-3.5 w-3.5 fill-current mr-1" />
-                    {st.rating || '5.0'}
-                  </span>
-                </div>
-                <div className="flex items-center text-xs text-muted-foreground">
-                  <MapPin className="h-3.5 w-3.5 mr-1" />
-                  {st.location.city}, {st.location.state}
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-2 text-sm bg-muted/50 p-3 rounded-lg">
-                  <div>
-                    <span className="text-xs text-muted-foreground">Connector:</span>
-                    <p className="font-medium">{st.connectorType}</p>
+          {stations.map((st) => {
+            const stationId = st._id || st.id;
+            return (
+              <Card key={stationId} className="hover:shadow-md transition">
+                <CardHeader>
+                  <div className="flex justify-between items-start">
+                    <CardTitle className="text-lg font-semibold">{st.name}</CardTitle>
+                    <span className="flex items-center text-xs font-semibold text-amber-500">
+                      <Star className="h-3.5 w-3.5 fill-current mr-1" />
+                      {st.rating || '5.0'}
+                    </span>
                   </div>
-                  <div>
-                    <span className="text-xs text-muted-foreground">Power:</span>
-                    <p className="font-medium">{st.powerOutputKW} kW</p>
+                  <div className="flex items-center text-xs text-muted-foreground">
+                    <MapPin className="h-3.5 w-3.5 mr-1" />
+                    {st.location?.city || st.address || 'Local City'}, {st.location?.state || 'India'}
                   </div>
-                  <div>
-                    <span className="text-xs text-muted-foreground">Price:</span>
-                    <p className="font-medium text-emerald-500">₹{st.pricePerKWh}/kWh</p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-2 gap-2 text-sm bg-muted/50 p-3 rounded-lg">
+                    <div>
+                      <span className="text-xs text-muted-foreground">Connector:</span>
+                      <p className="font-medium">{st.connectorType}</p>
+                    </div>
+                    <div>
+                      <span className="text-xs text-muted-foreground">Power:</span>
+                      <p className="font-medium">{st.powerOutputKW || st.powerOutput || 7.4} kW</p>
+                    </div>
+                    <div>
+                      <span className="text-xs text-muted-foreground">Price:</span>
+                      <p className="font-medium text-emerald-500">₹{st.pricePerKWh}/kWh</p>
+                    </div>
                   </div>
-                </div>
-                <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => navigate(`/stations/${st._id}`)}>
-                  View Details & Book
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+                  <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => navigate(`/stations/${stationId}`)}>
+                    View Details & Book
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>

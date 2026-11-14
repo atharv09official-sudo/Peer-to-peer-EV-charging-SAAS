@@ -6,62 +6,84 @@
 // ---------- Core Models ----------
 
 export interface User {
-  id: string;
+  id?: string;
+  _id?: string;
   email: string;
-  name: string;
-  phone: string;
+  name?: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
   role: 'driver' | 'host' | 'admin';
   avatar?: string;
-  walletBalance: number;
-  createdAt: string;
-  updatedAt: string;
+  walletBalance?: number;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface StationLocation {
-  type: 'Point';
+  type?: 'Point';
   coordinates: [number, number]; // [longitude, latitude]
+  address?: string;
+  city?: string;
+  state?: string;
+  zipCode?: string;
+  country?: string;
 }
 
 export interface StationAvailability {
-  days: number[]; // 0 = Sunday, 6 = Saturday
+  days?: number[]; // 0 = Sunday, 6 = Saturday
   startTime: string; // "HH:mm"
   endTime: string;   // "HH:mm"
+  isAvailable?: boolean;
 }
 
 export interface Station {
-  id: string;
-  host: User | string;
+  id?: string;
+  _id?: string;
+  host?: User | any;
   name: string;
   description: string;
-  address: string;
+  address?: string;
   location: StationLocation;
   connectorType: string;
-  powerOutput: number; // kW
+  powerOutput?: number; // kW
+  powerOutputKW?: number; // kW
   pricePerKWh: number; // INR
-  images: string[];
-  availability: StationAvailability;
-  amenities: string[];
-  rating: number;
-  reviewCount: number;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
+  photos?: string[];
+  images?: string[];
+  availability?: StationAvailability | any;
+  amenities?: string[];
+  rating?: number;
+  totalReviews?: number;
+  reviewCount?: number;
+  totalSessions?: number;
+  isActive?: boolean;
+  status?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export type BookingStatus = 'pending' | 'confirmed' | 'active' | 'completed' | 'cancelled';
 
 export interface Booking {
-  id: string;
-  station: Station | string;
-  user: User | string;
-  date: string;
+  id?: string;
+  _id?: string;
+  station: Station | any;
+  user: User | any;
+  date?: string;
   startTime: string;
   endTime: string;
-  duration: number; // minutes
-  estimatedCost: number;
+  duration?: number; // minutes
+  estimatedCost?: number;
+  pricing?: {
+    energyCost: number;
+    platformFee: number;
+    taxes: number;
+    total: number;
+  };
   status: BookingStatus;
   paymentId?: string;
-  createdAt: string;
+  createdAt?: string;
 }
 
 export type ChargingSessionStatus = 'initializing' | 'charging' | 'paused' | 'completed' | 'error';

@@ -35,6 +35,7 @@ export function useNotifications() {
     if (!token) return;
 
     const socket = getSocket(token);
+    if (!socket) return;
 
     const onNewNotification = (event: NotificationEvent) => {
       queryClient.setQueryData<Notification[]>(

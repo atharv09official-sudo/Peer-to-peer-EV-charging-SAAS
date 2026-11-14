@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { getSocket } from '@/lib/socket';
@@ -74,6 +74,7 @@ export function useChargingSession(sessionId: string | undefined) {
     if (!sessionId || !token) return;
 
     const socket = getSocket(token);
+    if (!socket) return;
 
     const onConnect = () => setIsConnected(true);
     const onDisconnect = () => setIsConnected(false);

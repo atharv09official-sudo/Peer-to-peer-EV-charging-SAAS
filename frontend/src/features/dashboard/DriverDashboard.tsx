@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { useAuthStore } from '../../app/store';
-import { Zap, Calendar, BatteryCharging, Compass } from 'lucide-react';
+import { Zap, BatteryCharging, Compass } from 'lucide-react';
 
 export const DriverDashboard: React.FC = () => {
   const user = useAuthStore((s) => s.user);
@@ -12,7 +12,7 @@ export const DriverDashboard: React.FC = () => {
     <div className="container max-w-6xl mx-auto px-4 py-8 space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Driver Dashboard</h1>
-        <p className="text-muted-foreground">Welcome back, {user?.firstName}!</p>
+        <p className="text-muted-foreground">Welcome back, {user?.name || user?.firstName || 'Driver'}!</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

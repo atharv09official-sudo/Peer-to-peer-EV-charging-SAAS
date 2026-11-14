@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Zap, User, LogOut, Compass, Calendar, LayoutDashboard } from 'lucide-react';
+import { Zap, LogOut, Compass, Calendar, LayoutDashboard } from 'lucide-react';
 import { useAuthStore } from '../../app/store';
 import { Button } from '../ui/button';
 
@@ -48,7 +48,7 @@ export const Navbar: React.FC = () => {
           {user ? (
             <div className="flex items-center space-x-3">
               <span className="text-sm font-medium text-muted-foreground hidden sm:inline">
-                {user.firstName} ({user.role})
+                {user.name || user.firstName || 'Driver'} ({user.role})
               </span>
               <Button variant="ghost" size="sm" onClick={handleLogout} className="flex items-center space-x-1">
                 <LogOut className="h-4 w-4" />
