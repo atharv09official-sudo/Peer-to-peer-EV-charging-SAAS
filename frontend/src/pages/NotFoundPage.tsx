@@ -1,16 +1,35 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '../components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Frame, FramePanel } from '@/components/reui/frame';
+import { Badge } from '@/components/reui/badge';
 
 export const NotFoundPage: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-      <h1 className="text-6xl font-extrabold text-emerald-500 mb-4">404</h1>
-      <h2 className="text-2xl font-bold mb-2">Page Not Found</h2>
-      <p className="text-muted-foreground mb-6">The page you are looking for does not exist.</p>
-      <Button asChild>
-        <Link to="/">Back to Home</Link>
-      </Button>
+    <div className="container flex min-h-[65vh] items-center justify-center py-12">
+      <Frame className="max-w-md w-full">
+        <FramePanel className="py-10 text-center space-y-4">
+          <Badge variant="outline" size="sm" className="mx-auto font-mono">
+            404 • Route Not Found
+          </Badge>
+          <div className="mx-auto flex size-10 items-center justify-center rounded-lg bg-muted">
+            <Zap className="size-5 text-muted-foreground" />
+          </div>
+          <div className="space-y-1">
+            <h1 className="text-lg font-semibold">Page unavailable</h1>
+            <p className="text-xs text-muted-foreground">
+              The ChargeShare page you requested does not exist or has moved.
+            </p>
+          </div>
+          <Button size="sm" onClick={() => navigate('/')}>
+            <ArrowLeft className="size-3.5" />
+            Return Home
+          </Button>
+        </FramePanel>
+      </Frame>
     </div>
   );
 };

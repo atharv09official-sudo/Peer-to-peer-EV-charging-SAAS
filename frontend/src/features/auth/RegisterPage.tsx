@@ -1,10 +1,20 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuthStore } from '../../app/store';
-import { api } from '../../lib/api';
-import { Button } from '../../components/ui/button';
-import { Input } from '../../components/ui/input';
-import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card';
+import { Zap, AlertCircle, Car, PlugZap } from 'lucide-react';
+import { useAuthStore } from '@/app/store';
+import { api } from '@/lib/api';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Frame,
+  FramePanel,
+  FrameHeader,
+  FrameTitle,
+  FrameDescription,
+} from '@/components/reui/frame';
+import { Alert, AlertTitle, AlertDescription } from '@/components/reui/alert';
+import { cn } from '@/lib/utils';
 
 export const RegisterPage: React.FC = () => {
   const [firstName, setFirstName] = useState('');
@@ -33,82 +43,162 @@ export const RegisterPage: React.FC = () => {
       });
       const { user, tokens } = res.data.data;
       setAuth(user, tokens.accessToken);
-      navigate('/stations');
+      navigate(role === 'host' ? '/host/dashboard' : '/stations');
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || 'Registration failed');
+      setError(
+        err.response?.data?.detail?.message ||
+          err.response?.data?.error?.message ||
+          'Registration failed'
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex items-center justify-center min-h-[80vh] px-4 py-8">
-      <Card className="w-full max-w-lg">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Create your ChargeShare Account</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="container flex min-h-[calc(100vh-8rem)] items-center justify-center py-10">
+      <div className="w-full max-w-lg space-y-4">
+        <Frame>
+          <FrameHeader>
+            <div className="flex items-center gap-2">
+              <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                <Zap className="size-4" />
+              </div>
+              <FrameTitle className="text-base">
+                Create your ChargeShare account
+              </FrameTitle>
+            </div>
+            <FrameDescription>
+              Start with ₹1,000 demo wallet credits to book or host EV chargers
+            </FrameDescription>
+          </FrameHeader>
+
+          <FramePanel className="space-y-4">
             {error && (
-              <div className="p-3 text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-md">
-                {error}
-              </div>
+              <Alert variant="destructive">
+                <AlertCircle />
+                <AlertTitle>Could not create account</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
             )}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium">First Name</label>
-                <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="firstName">First name</Label>
+                  <Input
+                    id="firstName"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="Aarav"
+                    required
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="lastName">Last name</Label>
+                  <Input
+                    id="lastName"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    placeholder="Mehta"
+                    required
+                  />
+                </div>
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Last Name</label>
-                <Input value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+
+              <div className="space-y-1.5">
+                <Label htmlFor="reg-email">Email</Label>
+                <Input
+                  id="reg-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="aarav@example.com"
+                  required
+                />
               </div>
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Email</label>
-              <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Phone Number</label>
-              <Input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Password</label>
-              <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">I want to:</label>
-              <div className="grid grid-cols-2 gap-4">
-                <Button
-                  type="button"
-                  variant={role === 'driver' ? 'default' : 'outline'}
-                  onClick={() => setRole('driver')}
-                  className={role === 'driver' ? 'bg-emerald-600 hover:bg-emerald-700' : ''}
-                >
-                  Charge My EV (Driver)
-                </Button>
-                <Button
-                  type="button"
-                  variant={role === 'host' ? 'default' : 'outline'}
-                  onClick={() => setRole('host')}
-                  className={role === 'host' ? 'bg-emerald-600 hover:bg-emerald-700' : ''}
-                >
-                  Host a Charger (Host)
-                </Button>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="phone">Phone</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="9876543210"
+                    required
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="reg-password">Password</Label>
+                  <Input
+                    id="reg-password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Min 6 chars"
+                    required
+                  />
+                </div>
               </div>
-            </div>
-            <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white" disabled={loading}>
-              {loading ? 'Creating account...' : 'Create Account'}
-            </Button>
-            <p className="text-sm text-center text-muted-foreground mt-4">
-              Already have an account?{' '}
-              <Link to="/login" className="text-emerald-500 hover:underline">
-                Sign In
-              </Link>
-            </p>
-          </form>
-        </CardContent>
-      </Card>
+
+              <div className="space-y-1.5">
+                <Label>Account Role</Label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setRole('driver')}
+                    className={cn(
+                      'flex flex-col items-start gap-1 rounded-lg border p-3 text-left transition-colors',
+                      role === 'driver'
+                        ? 'border-primary bg-muted/60'
+                        : 'border-border hover:bg-muted/30'
+                    )}
+                  >
+                    <Car className="size-4 text-foreground" />
+                    <span className="text-xs font-semibold">EV Driver</span>
+                    <span className="text-[11px] text-muted-foreground">
+                      Book & charge at nearby stations
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setRole('host')}
+                    className={cn(
+                      'flex flex-col items-start gap-1 rounded-lg border p-3 text-left transition-colors',
+                      role === 'host'
+                        ? 'border-primary bg-muted/60'
+                        : 'border-border hover:bg-muted/30'
+                    )}
+                  >
+                    <PlugZap className="size-4 text-foreground" />
+                    <span className="text-xs font-semibold">Charger Host</span>
+                    <span className="text-[11px] text-muted-foreground">
+                      List chargers & earn per kWh
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? 'Creating account...' : 'Create account'}
+              </Button>
+            </form>
+          </FramePanel>
+        </Frame>
+
+        <p className="text-center text-xs text-muted-foreground">
+          Already have an account?{' '}
+          <Link
+            to="/login"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            Sign in
+          </Link>
+        </p>
+      </div>
     </div>
   );
 };

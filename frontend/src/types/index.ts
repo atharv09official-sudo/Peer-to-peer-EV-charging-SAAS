@@ -58,6 +58,7 @@ export interface Station {
   reviewCount?: number;
   totalSessions?: number;
   isActive?: boolean;
+  isOccupied?: boolean;
   status?: string;
   createdAt?: string;
   updatedAt?: string;

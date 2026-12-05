@@ -1,10 +1,20 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuthStore } from '../../app/store';
-import { api } from '../../lib/api';
-import { Button } from '../../components/ui/button';
-import { Input } from '../../components/ui/input';
-import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card';
+import { Zap, AlertCircle, ArrowRight } from 'lucide-react';
+import { useAuthStore } from '@/app/store';
+import { api } from '@/lib/api';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Frame,
+  FramePanel,
+  FrameHeader,
+  FrameTitle,
+  FrameDescription,
+} from '@/components/reui/frame';
+import { Alert, AlertTitle, AlertDescription } from '@/components/reui/alert';
+import { Badge } from '@/components/reui/badge';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -14,67 +24,143 @@ export const LoginPage: React.FC = () => {
   const setAuth = useAuthStore((s) => s.setAuth);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performLogin = async (loginEmail: string, loginPassword: string) => {
     setLoading(true);
     setError('');
     try {
-      const res = await api.post('/auth/login', { email, password });
+      const res = await api.post('/auth/login', {
+        email: loginEmail,
+        password: loginPassword,
+      });
       const { user, tokens } = res.data.data;
       setAuth(user, tokens.accessToken);
-      navigate('/stations');
+      navigate(user.role === 'host' ? '/host/dashboard' : '/stations');
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || 'Login failed');
+      setError(
+        err.response?.data?.detail?.message ||
+          err.response?.data?.error?.message ||
+          'Invalid email or password'
+      );
     } finally {
       setLoading(false);
     }
   };
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await performLogin(email, password);
+  };
+
+  const fillAndLoginDemo = (role: 'driver' | 'host') => {
+    const demoEmail =
+      role === 'driver' ? 'driver@chargeshare.com' : 'host@chargeshare.com';
+    const demoPassword = 'password123';
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    performLogin(demoEmail, demoPassword);
+  };
+
   return (
-    <div className="flex items-center justify-center min-h-[75vh] px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Sign In to ChargeShare</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {error && (
-              <div className="p-3 text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-md">
-                {error}
+    <div className="container flex min-h-[calc(100vh-8rem)] items-center justify-center py-10">
+      <div className="w-full max-w-md space-y-4">
+        <Frame>
+          <FrameHeader>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                  <Zap className="size-4" />
+                </div>
+                <FrameTitle className="text-base">
+                  Sign in to ChargeShare
+                </FrameTitle>
               </div>
+              <Badge variant="outline" size="xs">
+                SQLite Auth
+              </Badge>
+            </div>
+            <FrameDescription>
+              Access your EV bookings, live telemetry, or host charger studio
+            </FrameDescription>
+          </FrameHeader>
+
+          <FramePanel className="space-y-4">
+            {error && (
+              <Alert variant="destructive">
+                <AlertCircle />
+                <AlertTitle>Authentication failed</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
             )}
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Email</label>
-              <Input
-                type="email"
-                placeholder="name@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <div className="space-y-1.5">
+                <Label htmlFor="email">Email address</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="driver@chargeshare.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? 'Signing in...' : 'Sign in'}
+                <ArrowRight className="size-4" />
+              </Button>
+            </form>
+
+            <div className="border-t border-border pt-3.5 space-y-2">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                Quick Demo Accounts
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={loading}
+                  onClick={() => fillAndLoginDemo('driver')}
+                >
+                  Demo Driver
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={loading}
+                  onClick={() => fillAndLoginDemo('host')}
+                >
+                  Demo Host
+                </Button>
+              </div>
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Password</label>
-              <Input
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white" disabled={loading}>
-              {loading ? 'Signing in...' : 'Sign In'}
-            </Button>
-            <p className="text-sm text-center text-muted-foreground mt-4">
-              Don't have an account?{' '}
-              <Link to="/register" className="text-emerald-500 hover:underline">
-                Register
-              </Link>
-            </p>
-          </form>
-        </CardContent>
-      </Card>
+          </FramePanel>
+        </Frame>
+
+        <p className="text-center text-xs text-muted-foreground">
+          New to ChargeShare?{' '}
+          <Link
+            to="/register"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            Create an account
+          </Link>
+        </p>
+      </div>
     </div>
   );
 };

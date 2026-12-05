@@ -1,16 +1,65 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Zap } from 'lucide-react';
+import { api } from '@/lib/api';
+import { Badge } from '@/components/reui/badge';
 
 export const Footer: React.FC = () => {
+  const [healthy, setHealthy] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    api
+      .get('/health')
+      .then(() => setHealthy(true))
+      .catch(() => setHealthy(false));
+  }, []);
+
   return (
-    <footer className="border-t border-border/40 bg-card/50 text-muted-foreground py-8">
-      <div className="container max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center space-x-2">
-          <Zap className="h-5 w-5 text-emerald-500" />
+    <footer className="border-t border-border bg-background py-7 text-xs text-muted-foreground">
+      <div className="container flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="flex items-center gap-2.5">
+          <div className="flex size-5 items-center justify-center rounded bg-primary text-primary-foreground">
+            <Zap className="size-3" />
+          </div>
           <span className="font-semibold text-foreground">ChargeShare</span>
-          <span>© {new Date().getFullYear()} All rights reserved.</span>
+          <span className="text-border">•</span>
+          <span>Peer-to-Peer EV Charging Platform</span>
         </div>
-        <p className="text-sm">Powering peer-to-peer sustainable EV mobility.</p>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <Link to="/stations" className="hover:text-foreground transition-colors">
+            Explore Grid
+          </Link>
+          <Link to="/register" className="hover:text-foreground transition-colors">
+            Host a Charger
+          </Link>
+          <Badge
+            variant={
+              healthy === false
+                ? 'destructive-light'
+                : healthy === true
+                ? 'success-light'
+                : 'outline'
+            }
+            size="sm"
+            radius="full"
+          >
+            <span
+              className={`size-1.5 rounded-full ${
+                healthy === false
+                  ? 'bg-destructive'
+                  : healthy === true
+                  ? 'bg-success'
+                  : 'bg-muted-foreground'
+              }`}
+            />
+            {healthy === false
+              ? 'Backend Offline'
+              : healthy === true
+              ? 'SQLite + Telemetry Online'
+              : 'Connecting...'}
+          </Badge>
+        </div>
       </div>
     </footer>
   );
