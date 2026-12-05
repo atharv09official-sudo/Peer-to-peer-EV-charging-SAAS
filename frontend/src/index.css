@@ -3,77 +3,76 @@
 @tailwind utilities;
 
 @layer base {
-  /* Keenthemes ReUI Vega Light Design Tokens */
+  /* Ather-inspired Precision Monochrome + Electric Green Color Theory */
   :root {
     --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --foreground: 220 15% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 220 15% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
+    --popover-foreground: 220 15% 8%;
+    --primary: 220 15% 8%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --secondary: 220 12% 95%;
+    --secondary-foreground: 220 15% 10%;
+    --muted: 220 12% 96%;
+    --muted-foreground: 220 8% 44%;
+    --accent: 220 12% 95%;
+    --accent-foreground: 220 15% 8%;
+    --destructive: 0 84.2% 58%;
     --destructive-foreground: 0 72.2% 30.6%;
-    --success: 160 84% 39%;
-    --success-foreground: 160 84% 20%;
-    --info: 221.2 83.2% 53.3%;
-    --info-foreground: 221.2 83.2% 32%;
+    --success: 155 100% 42%;
+    --success-foreground: 155 85% 22%;
+    --info: 215 90% 52%;
+    --info-foreground: 215 80% 34%;
     --warning: 38 92% 50%;
     --warning-foreground: 32 95% 28%;
-    --invert: 240 5.9% 10%;
+    --invert: 220 15% 8%;
     --invert-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5% 64.9%;
+    --border: 220 10% 90%;
+    --input: 220 10% 88%;
+    --ring: 155 100% 42%;
     --radius: 0.625rem;
-    --chart-1: 160 84% 39%;
-    --chart-2: 221.2 83.2% 53.3%;
+    --chart-1: 155 100% 40%;
+    --chart-2: 220 15% 20%;
     --chart-3: 38 92% 50%;
-    --chart-4: 262.1 83.3% 57.8%;
-    --chart-5: 240 5.9% 35%;
+    --chart-4: 215 90% 52%;
+    --chart-5: 220 8% 55%;
   }
 
-  /* Keenthemes ReUI Dark Design Tokens */
   .dark {
-    --background: 240 10% 6%;
+    --background: 220 16% 5%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 8.5%;
+    --card: 220 15% 8%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 10%;
+    --popover: 220 15% 9%;
     --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 96%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 14.5%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 220 16% 6%;
+    --secondary: 220 14% 13%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 14.5%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 16%;
+    --muted: 220 14% 13%;
+    --muted-foreground: 220 8% 62%;
+    --accent: 220 14% 15%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 72% 58%;
+    --destructive: 0 72% 56%;
     --destructive-foreground: 0 84% 72%;
-    --success: 160 72% 45%;
-    --success-foreground: 160 72% 62%;
-    --info: 217 91% 60%;
-    --info-foreground: 217 91% 72%;
+    --success: 155 100% 44%;
+    --success-foreground: 155 90% 60%;
+    --info: 215 90% 60%;
+    --info-foreground: 215 90% 72%;
     --warning: 38 92% 55%;
     --warning-foreground: 38 92% 68%;
     --invert: 0 0% 96%;
-    --invert-foreground: 240 5.9% 10%;
-    --border: 240 3.7% 17%;
-    --input: 240 3.7% 19%;
-    --ring: 240 4.9% 46%;
-    --chart-1: 160 72% 45%;
-    --chart-2: 217 91% 60%;
+    --invert-foreground: 220 16% 6%;
+    --border: 220 12% 16%;
+    --input: 220 12% 18%;
+    --ring: 155 100% 44%;
+    --chart-1: 155 100% 44%;
+    --chart-2: 215 90% 60%;
     --chart-3: 38 92% 55%;
-    --chart-4: 262.1 83.3% 65%;
-    --chart-5: 240 5% 64.9%;
+    --chart-4: 0 0% 75%;
+    --chart-5: 220 8% 55%;
   }
 }
 
@@ -86,18 +85,53 @@
     @apply bg-background text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
-}
 
-/* ReUI architectural dotted/grid surface backdrop */
-.reui-grid-bg {
-  background-image:
-    linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
-  background-size: 36px 36px;
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Precision motion keyframes for live EV charging telemetry */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-flow-dash {
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.6s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 3.2s ease-in-out infinite;
 }
 
 /* Custom scrollbar */

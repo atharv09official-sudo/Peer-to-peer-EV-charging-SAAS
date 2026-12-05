@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Zap,
   LogOut,
   Compass,
   Calendar,
@@ -115,10 +114,12 @@ export const Navbar: React.FC = () => {
             </SheetTrigger>
             <SheetContent side="left" className="gap-4">
               <div className="flex items-center gap-2 border-b border-border pb-3">
-                <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  <Zap className="size-4" />
-                </div>
-                <span className="text-sm font-semibold tracking-tight">
+                <img
+                  src="/assets/charging-electricity.gif"
+                  alt="ChargeShare"
+                  className="size-7 rounded-md object-contain bg-muted/40 p-0.5"
+                />
+                <span className="font-display text-base font-bold tracking-tight text-foreground">
                   ChargeShare
                 </span>
               </div>
@@ -148,15 +149,14 @@ export const Navbar: React.FC = () => {
           </Sheet>
 
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-xs">
-              <Zap className="size-4" />
-            </div>
-            <span className="text-sm font-semibold tracking-tight text-foreground">
+            <img
+              src="/assets/charging-electricity.gif"
+              alt="ChargeShare"
+              className="size-7 rounded-md object-contain bg-muted/40 p-0.5 border border-border"
+            />
+            <span className="font-display text-base font-bold tracking-tight text-foreground">
               ChargeShare
             </span>
-            <Badge variant="outline" size="xs" className="hidden sm:inline-flex font-mono">
-              P2P Grid
-            </Badge>
           </Link>
         </div>
 

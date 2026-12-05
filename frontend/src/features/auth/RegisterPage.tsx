@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Zap, AlertCircle, Car, PlugZap } from 'lucide-react';
+import { AlertCircle, Car, PlugZap } from 'lucide-react';
 import { useAuthStore } from '@/app/store';
 import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
@@ -60,10 +60,12 @@ export const RegisterPage: React.FC = () => {
       <div className="w-full max-w-lg space-y-4">
         <Frame>
           <FrameHeader>
-            <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                <Zap className="size-4" />
-              </div>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/assets/charging-electricity.gif"
+                alt="ChargeShare"
+                className="size-8 rounded-md object-contain bg-muted/40 p-0.5 border border-border"
+              />
               <FrameTitle className="text-base">
                 Create your ChargeShare account
               </FrameTitle>

@@ -229,14 +229,21 @@ export const ChargingSessionPage: React.FC = () => {
       {/* Main Session Frame */}
       <Frame>
         <FrameHeader className="flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <FrameTitle className="text-base">
-              {meta?.stationName || 'Live Charging Telemetry'}
-            </FrameTitle>
-            <FrameDescription className="font-mono">
-              Session {sessionId} • {meta?.connectorType || 'Type 2'} • Tariff ₹
-              {meta?.pricePerKWh || 15}/kWh
-            </FrameDescription>
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/charging-electricity.gif"
+              alt="Live charging"
+              className="size-10 rounded-lg border border-border bg-card p-1 object-contain"
+            />
+            <div>
+              <FrameTitle className="text-base">
+                {meta?.stationName || 'Live Charging Telemetry'}
+              </FrameTitle>
+              <FrameDescription className="font-mono">
+                Session {sessionId} • {meta?.connectorType || 'Type 2'} • Tariff ₹
+                {meta?.pricePerKWh || 15}/kWh
+              </FrameDescription>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             {telemetry.status !== 'completed' && (

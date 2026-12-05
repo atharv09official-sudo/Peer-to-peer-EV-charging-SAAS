@@ -1,9 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Zap } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Frame, FramePanel } from '@/components/reui/frame';
-import { Badge } from '@/components/reui/badge';
 
 export const NotFoundPage: React.FC = () => {
   const navigate = useNavigate();
@@ -12,12 +11,14 @@ export const NotFoundPage: React.FC = () => {
     <div className="container flex min-h-[65vh] items-center justify-center py-12">
       <Frame className="max-w-md w-full">
         <FramePanel className="py-10 text-center space-y-4">
-          <Badge variant="outline" size="sm" className="mx-auto font-mono">
+          <p className="text-xs font-mono text-muted-foreground">
             404 • Route Not Found
-          </Badge>
-          <div className="mx-auto flex size-10 items-center justify-center rounded-lg bg-muted">
-            <Zap className="size-5 text-muted-foreground" />
-          </div>
+          </p>
+          <img
+            src="/assets/charging-electricity.gif"
+            alt="ChargeShare"
+            className="mx-auto size-12 rounded-lg border border-border bg-muted/40 p-1 object-contain"
+          />
           <div className="space-y-1">
             <h1 className="text-lg font-semibold">Page unavailable</h1>
             <p className="text-xs text-muted-foreground">

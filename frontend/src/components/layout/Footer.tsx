@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Zap } from 'lucide-react';
 import { api } from '@/lib/api';
 import { Badge } from '@/components/reui/badge';
 
@@ -18,10 +17,14 @@ export const Footer: React.FC = () => {
     <footer className="border-t border-border bg-background py-7 text-xs text-muted-foreground">
       <div className="container flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex items-center gap-2.5">
-          <div className="flex size-5 items-center justify-center rounded bg-primary text-primary-foreground">
-            <Zap className="size-3" />
-          </div>
-          <span className="font-semibold text-foreground">ChargeShare</span>
+          <img
+            src="/assets/charging-electricity.gif"
+            alt="ChargeShare"
+            className="size-6 rounded object-contain bg-muted/40 p-0.5 border border-border"
+          />
+          <span className="font-display font-semibold tracking-tight text-foreground">
+            ChargeShare
+          </span>
           <span className="text-border">•</span>
           <span>Peer-to-Peer EV Charging Platform</span>
         </div>
