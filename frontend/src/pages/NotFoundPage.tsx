@@ -17,7 +17,7 @@ export const NotFoundPage: React.FC = () => {
           <img
             src="/assets/charging-electricity.gif"
             alt="ChargeShare"
-            className="mx-auto size-12 rounded-lg border border-border bg-muted/40 p-1 object-contain"
+            className="mx-auto size-12 object-contain bg-transparent"
           />
           <div className="space-y-1">
             <h1 className="text-lg font-semibold">Page unavailable</h1>

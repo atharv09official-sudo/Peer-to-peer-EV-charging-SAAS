@@ -233,7 +233,7 @@ export const ChargingSessionPage: React.FC = () => {
             <img
               src="/assets/charging-electricity.gif"
               alt="Live charging"
-              className="size-10 rounded-lg border border-border bg-card p-1 object-contain"
+              className="size-10 object-contain bg-transparent"
             />
             <div>
               <FrameTitle className="text-base">

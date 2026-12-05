@@ -60,14 +60,14 @@ export const RegisterPage: React.FC = () => {
       <div className="w-full max-w-lg space-y-4">
         <Frame>
           <FrameHeader>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <img
                 src="/assets/charging-electricity.gif"
                 alt="ChargeShare"
-                className="size-8 rounded-md object-contain bg-muted/40 p-0.5 border border-border"
+                className="size-8 object-contain bg-transparent"
               />
               <FrameTitle className="text-base">
-                Create your ChargeShare account
+                Create your <span className="font-brand text-xl tracking-wide">ChargeShare</span> account
               </FrameTitle>
             </div>
             <FrameDescription>

@@ -66,14 +66,14 @@ export const LoginPage: React.FC = () => {
         <Frame>
           <FrameHeader>
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <img
                   src="/assets/charging-electricity.gif"
                   alt="ChargeShare"
-                  className="size-8 rounded-md object-contain bg-muted/40 p-0.5 border border-border"
+                  className="size-8 object-contain bg-transparent"
                 />
                 <FrameTitle className="text-base">
-                  Sign in to ChargeShare
+                  Sign in to <span className="font-brand text-xl tracking-wide">ChargeShare</span>
                 </FrameTitle>
               </div>
               <Badge variant="outline" size="xs">

@@ -117,9 +117,9 @@ export const Navbar: React.FC = () => {
                 <img
                   src="/assets/charging-electricity.gif"
                   alt="ChargeShare"
-                  className="size-7 rounded-md object-contain bg-muted/40 p-0.5"
+                  className="size-8 object-contain bg-transparent"
                 />
-                <span className="font-display text-base font-bold tracking-tight text-foreground">
+                <span className="font-brand text-2xl tracking-wide text-foreground">
                   ChargeShare
                 </span>
               </div>
@@ -148,13 +148,13 @@ export const Navbar: React.FC = () => {
             </SheetContent>
           </Sheet>
 
-          <Link to="/" className="flex items-center gap-2.5">
+          <Link to="/" className="flex items-center gap-2">
             <img
               src="/assets/charging-electricity.gif"
               alt="ChargeShare"
-              className="size-7 rounded-md object-contain bg-muted/40 p-0.5 border border-border"
+              className="size-8 object-contain bg-transparent"
             />
-            <span className="font-display text-base font-bold tracking-tight text-foreground">
+            <span className="font-brand text-2xl leading-none tracking-wide text-foreground">
               ChargeShare
             </span>
           </Link>

@@ -16,6 +16,7 @@ import { useAuthStore } from '@/app/store';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { AnimatedNumber } from '@/components/ui/animated-number';
 import { Badge } from '@/components/reui/badge';
 import {
   Frame,
@@ -206,7 +207,7 @@ export const DriverDashboard: React.FC = () => {
       {/* KPI Strip */}
       <Frame>
         <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Wallet Balance</span>
               <Wallet className="size-4 text-success" />
@@ -214,8 +215,12 @@ export const DriverDashboard: React.FC = () => {
             {loading ? (
               <Skeleton className="h-7 w-24" />
             ) : (
-              <div className="font-mono text-2xl font-semibold tabular-nums">
-                ₹{(analytics?.walletBalance ?? user?.walletBalance ?? 0).toFixed(2)}
+              <div className="font-mono text-2xl font-semibold text-success">
+                <AnimatedNumber
+                  value={analytics?.walletBalance ?? user?.walletBalance ?? 0}
+                  decimals={2}
+                  prefix="₹"
+                />
               </div>
             )}
             <p className="text-[11px] text-muted-foreground">
@@ -223,7 +228,7 @@ export const DriverDashboard: React.FC = () => {
             </p>
           </FramePanel>
 
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors" style={{ animationDelay: '70ms' }}>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Energy Consumed</span>
               <BatteryCharging className="size-4 text-info" />
@@ -231,8 +236,12 @@ export const DriverDashboard: React.FC = () => {
             {loading ? (
               <Skeleton className="h-7 w-24" />
             ) : (
-              <div className="font-mono text-2xl font-semibold tabular-nums">
-                {analytics?.totalEnergyKWh ?? 0} kWh
+              <div className="font-mono text-2xl font-semibold">
+                <AnimatedNumber
+                  value={analytics?.totalEnergyKWh ?? 0}
+                  decimals={1}
+                  suffix=" kWh"
+                />
               </div>
             )}
             <p className="text-[11px] text-muted-foreground">
@@ -240,7 +249,7 @@ export const DriverDashboard: React.FC = () => {
             </p>
           </FramePanel>
 
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors" style={{ animationDelay: '140ms' }}>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>CO₂ Offset</span>
               <Leaf className="size-4 text-success" />
@@ -248,8 +257,12 @@ export const DriverDashboard: React.FC = () => {
             {loading ? (
               <Skeleton className="h-7 w-20" />
             ) : (
-              <div className="font-mono text-2xl font-semibold tabular-nums">
-                {analytics?.co2SavedKg ?? 0} kg
+              <div className="font-mono text-2xl font-semibold">
+                <AnimatedNumber
+                  value={analytics?.co2SavedKg ?? 0}
+                  decimals={1}
+                  suffix=" kg"
+                />
               </div>
             )}
             <p className="text-[11px] text-muted-foreground">
@@ -257,7 +270,7 @@ export const DriverDashboard: React.FC = () => {
             </p>
           </FramePanel>
 
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors" style={{ animationDelay: '210ms' }}>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Active / Upcoming</span>
               <Calendar className="size-4 text-warning" />
@@ -265,8 +278,8 @@ export const DriverDashboard: React.FC = () => {
             {loading ? (
               <Skeleton className="h-7 w-16" />
             ) : (
-              <div className="font-mono text-2xl font-semibold tabular-nums">
-                {analytics?.upcomingBookings ?? 0}
+              <div className="font-mono text-2xl font-semibold">
+                <AnimatedNumber value={analytics?.upcomingBookings ?? 0} />
               </div>
             )}
             <Link

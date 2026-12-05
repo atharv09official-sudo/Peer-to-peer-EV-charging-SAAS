@@ -14,6 +14,7 @@ import { CITY_PRESETS, CONNECTOR_TYPES } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { AnimatedNumber } from '@/components/ui/animated-number';
 import { Switch } from '@/components/ui/switch';
 import {
   Select,
@@ -297,7 +298,7 @@ export const HostDashboard: React.FC = () => {
       {/* KPI Frame */}
       <Frame>
         <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Total Earnings</span>
               <IndianRupee className="size-4 text-success" />
@@ -305,8 +306,12 @@ export const HostDashboard: React.FC = () => {
             {loading ? (
               <Skeleton className="h-7 w-24" />
             ) : (
-              <div className="font-mono text-2xl font-semibold tabular-nums text-success">
-                ₹{(analytics?.totalEarningsINR ?? 0).toFixed(2)}
+              <div className="font-mono text-2xl font-semibold text-success">
+                <AnimatedNumber
+                  value={analytics?.totalEarningsINR ?? 0}
+                  decimals={2}
+                  prefix="₹"
+                />
               </div>
             )}
             <p className="text-[11px] text-muted-foreground">
@@ -314,7 +319,7 @@ export const HostDashboard: React.FC = () => {
             </p>
           </FramePanel>
 
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors" style={{ animationDelay: '70ms' }}>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Energy Supplied</span>
               <BatteryCharging className="size-4 text-info" />
@@ -322,8 +327,12 @@ export const HostDashboard: React.FC = () => {
             {loading ? (
               <Skeleton className="h-7 w-24" />
             ) : (
-              <div className="font-mono text-2xl font-semibold tabular-nums">
-                {analytics?.totalEnergyKWh ?? 0} kWh
+              <div className="font-mono text-2xl font-semibold">
+                <AnimatedNumber
+                  value={analytics?.totalEnergyKWh ?? 0}
+                  decimals={1}
+                  suffix=" kWh"
+                />
               </div>
             )}
             <p className="text-[11px] text-muted-foreground">
@@ -331,7 +340,7 @@ export const HostDashboard: React.FC = () => {
             </p>
           </FramePanel>
 
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors" style={{ animationDelay: '140ms' }}>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Active Chargers</span>
               <Zap className="size-4 text-warning" />
@@ -340,8 +349,8 @@ export const HostDashboard: React.FC = () => {
               <Skeleton className="h-7 w-16" />
             ) : (
               <div className="font-mono text-2xl font-semibold tabular-nums">
-                {analytics?.activeChargers ?? 0} /{' '}
-                {analytics?.totalStations ?? 0}
+                <AnimatedNumber value={analytics?.activeChargers ?? 0} /> /{' '}
+                <AnimatedNumber value={analytics?.totalStations ?? 0} />
               </div>
             )}
             <p className="text-[11px] text-muted-foreground">
@@ -349,7 +358,7 @@ export const HostDashboard: React.FC = () => {
             </p>
           </FramePanel>
 
-          <FramePanel className="space-y-1">
+          <FramePanel className="animate-card-reveal space-y-1 hover:border-[#00D67D]/50 transition-colors" style={{ animationDelay: '210ms' }}>
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Host Rating</span>
               <Star className="size-4 text-amber-400 fill-amber-400" />
@@ -357,8 +366,8 @@ export const HostDashboard: React.FC = () => {
             {loading ? (
               <Skeleton className="h-7 w-16" />
             ) : (
-              <div className="font-mono text-2xl font-semibold tabular-nums">
-                {(analytics?.avgRating ?? 5).toFixed(1)}
+              <div className="font-mono text-2xl font-semibold">
+                <AnimatedNumber value={analytics?.avgRating ?? 5} decimals={1} />
               </div>
             )}
             <p className="text-[11px] text-muted-foreground">

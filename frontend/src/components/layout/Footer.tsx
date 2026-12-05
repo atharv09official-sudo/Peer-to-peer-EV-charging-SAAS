@@ -16,13 +16,13 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-border bg-background py-7 text-xs text-muted-foreground">
       <div className="container flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <img
             src="/assets/charging-electricity.gif"
             alt="ChargeShare"
-            className="size-6 rounded object-contain bg-muted/40 p-0.5 border border-border"
+            className="size-7 object-contain bg-transparent"
           />
-          <span className="font-display font-semibold tracking-tight text-foreground">
+          <span className="font-brand text-xl tracking-wide text-foreground">
             ChargeShare
           </span>
           <span className="text-border">•</span>
